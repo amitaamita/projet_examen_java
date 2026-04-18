@@ -15,28 +15,36 @@ public class InscriptionController {
 
     public InscriptionController(InscriptionView view) {
         this.view = view;
-        
-        
-        this.view.btnInscrire.addActionListener(e -> {
-            try {
-                int idEtudiant = Integer.parseInt(view.txtIdEtudiant.getText());
-                int idFormation = view.comboFormation.getSelectedIndex() + 1; 
-                String date = view.txtDate.getText();
-                String montant = view.txtMontant.getText(); 
+       this.view.btnInscrire.addActionListener(e -> {
+    // 1. VERIFICATION DES CHAMPS VIDES
+    if (view.txtIdEtudiant.getText().trim().isEmpty() || view.txtMontant.getText().trim().isEmpty()) {
+        JOptionPane.showMessageDialog(view, "Veuillez remplir tous les champs (ID et Montant).");
+        return; 
+    }
 
-                Inscription ins = new Inscription(idEtudiant, idFormation, date, montant);
-                
-                if (envoyerRequete("ADD_INSCRIPTION", ins)) {
-                    JOptionPane.showMessageDialog(view, "Inscription réussie !");
-                    actualiserTableau(); 
-                    viderChamps();
-                } else {
-                    JOptionPane.showMessageDialog(view, "Le serveur a refusé l'inscription.");
-                }
-            } catch (NumberFormatException ex) {
-                JOptionPane.showMessageDialog(view, "Veuillez vérifier les ID et le montant.");
-            }
-        });
+    try {
+        int idEtudiant = Integer.parseInt(view.txtIdEtudiant.getText().trim());
+        
+     
+int idFormation = (view.comboFormation.getSelectedIndex() == 0) ? 8 : 7;
+       
+        String date = view.txtDate.getText().trim();
+        String montant = view.txtMontant.getText().trim(); 
+
+        Inscription ins = new Inscription(idEtudiant, idFormation, date, montant);
+        
+        if (envoyerRequete("ADD_INSCRIPTION", ins)) {
+            JOptionPane.showMessageDialog(view, "Inscription réussie !");
+            actualiserTableau(); 
+            viderChamps();
+        } else {
+       
+            JOptionPane.showMessageDialog(view, "Erreur : L'ID Etudiant (" + idEtudiant + ") n'existe pas ou l'ID Formation (" + idFormation + ") est invalide.");
+        }
+    } catch (NumberFormatException ex) {
+        JOptionPane.showMessageDialog(view, "L'ID et le Montant doivent être des nombres.");
+    }
+});
 
         // Listener pour le bouton Supprimer
         this.view.btnSupprimer.addActionListener(e -> {
@@ -92,7 +100,7 @@ public class InscriptionController {
                
                 String nomComplet = i.getNom().toUpperCase() + " " + i.getPrenom();
 
-                // 2. ALIGNEMENT : On ajoute les colonnes dans le bon ordre
+              
                 view.model.addRow(new Object[]{
                     i.getIdInsc(),      
                     i.getEtudiantId(),  

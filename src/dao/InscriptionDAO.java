@@ -13,6 +13,7 @@ public class InscriptionDAO {
         this.connection = connection;
     }
 
+
     public boolean save(Inscription ins) {
         String sql = "INSERT INTO inscription (idEtudiant, idFormation, dateInscription, montant) VALUES (?, ?, ?, ?)";
       
@@ -55,10 +56,10 @@ public class InscriptionDAO {
         }
     }
 
-    // 4. RÉCUPÉRER TOUTES LES INSCRIPTIONS (CORRIGÉ)
+    
     public List<Inscription> findAll() {
         List<Inscription> liste = new ArrayList<>();
-        // On ajoute e.prenom à la sélection
+        
         String sql = "SELECT i.*, e.nom AS nomEtu, e.prenom AS prenomEtu, f.nom AS nomForm " +
                      "FROM inscription i " +
                      "JOIN etudiant e ON i.idEtudiant = e.id " +
@@ -75,11 +76,11 @@ public class InscriptionDAO {
                 ins.setDateInscription(rs.getString("dateInscription"));
                 ins.setMontant(rs.getString("montant"));
                 
-                // On remplit les informations de l'étudiant
+               
                 ins.setNomEtudiant(rs.getString("nomEtu"));
-                ins.setPrenomEtudiant(rs.getString("prenomEtu")); // <-- TRÈS IMPORTANT
+                ins.setPrenomEtudiant(rs.getString("prenomEtu")); 
                 
-                // On remplit le nom de la formation
+             
                 ins.setNomFormation(rs.getString("nomForm"));
                 
                 liste.add(ins);

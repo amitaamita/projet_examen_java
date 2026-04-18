@@ -69,20 +69,19 @@ public class InscriptionView extends JFrame {
         model.setRowCount(0);
 
         
-        for (model.Inscription ins : listeInscriptions) {
-            
-            
-            String nomComplet = ins.getNom().toUpperCase() + " " + ins.getPrenom();
+      for (model.Inscription ins : listeInscriptions) {
+   
+    System.out.println("ID: " + ins.getId() + " | Formation reçue: " + ins.getNomFormation());
 
-            // 3. On ajoute la ligne avec exactement 6 éléments
-            model.addRow(new Object[]{
-                ins.getId(),           
-                ins.getEtudiantId(),   
-                nomComplet,           
-                ins.getNomFormation(), 
-                ins.getDate(),         
-                ins.getMontant()       
-            });
-        }
+    String nomComplet = ins.getNom().toUpperCase() + " " + ins.getPrenom();
+    model.addRow(new Object[]{
+        ins.getId(),           
+        ins.getEtudiantId(),   
+        nomComplet,           
+        ins.getNomFormation(), 
+        ins.getDate(),         
+        ins.getMontant()       
+    });
+}
     }
 }
