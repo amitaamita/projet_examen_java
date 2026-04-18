@@ -16,7 +16,7 @@ public class InscriptionController {
     public InscriptionController(InscriptionView view) {
         this.view = view;
         
-        // Listener pour le bouton Inscrire
+        
         this.view.btnInscrire.addActionListener(e -> {
             try {
                 int idEtudiant = Integer.parseInt(view.txtIdEtudiant.getText());
@@ -75,7 +75,7 @@ public class InscriptionController {
         }
     }
 
-    // --- MÉTHODE CORRIGÉE POUR LE DÉCALAGE ---
+    
     public void actualiserTableau() {
         try (Socket socket = new Socket(host, port);
              ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream());
@@ -86,21 +86,20 @@ public class InscriptionController {
 
             List<Inscription> liste = (List<Inscription>) in.readObject();
 
-            view.model.setRowCount(0); // On vide le tableau
+            view.model.setRowCount(0); 
             
             for (Inscription i : liste) {
-                // 1. FUSION : On combine le nom et le prénom ici
-                // .toUpperCase() met le nom en majuscules (ex: DIOP anta)
+               
                 String nomComplet = i.getNom().toUpperCase() + " " + i.getPrenom();
 
                 // 2. ALIGNEMENT : On ajoute les colonnes dans le bon ordre
                 view.model.addRow(new Object[]{
-                    i.getIdInsc(),      // Col 1: ID Insc.
-                    i.getEtudiantId(),  // Col 2: ID Etu.
-                    nomComplet,         // Col 3: Nom Étudiant (Fusionné !)
-                    i.getFormation(),   // Col 4: Formation (Prendra sa place correcte)
-                    i.getDate(),        // Col 5: Date
-                    i.getMontant()      // Col 6: Montant
+                    i.getIdInsc(),      
+                    i.getEtudiantId(),  
+                    nomComplet,         
+                    i.getFormation(),   
+                    i.getDate(),        
+                    i.getMontant()      
                 });
             }
         } catch (Exception e) {

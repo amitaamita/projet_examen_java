@@ -38,7 +38,7 @@ public class InscriptionView extends JFrame {
         topPanel.add(btnModifier);
         topPanel.add(btnSupprimer);
 
-        // Définition des 6 colonnes
+        
         String[] columns = {"ID Insc.", "ID Etu.", "Nom Étudiant", "Formation", "Date", "Montant"};
         model = new DefaultTableModel(columns, 0);
         table = new JTable(model);
@@ -65,23 +65,23 @@ public class InscriptionView extends JFrame {
     }
 
     public void mettreAJourTableau(java.util.List<model.Inscription> listeInscriptions) {
-        // 1. On vide le tableau
+      
         model.setRowCount(0);
 
-        // 2. On parcourt la liste
+        
         for (model.Inscription ins : listeInscriptions) {
             
-            // FUSION : On combine le nom et le prénom pour la colonne 3
+            
             String nomComplet = ins.getNom().toUpperCase() + " " + ins.getPrenom();
 
             // 3. On ajoute la ligne avec exactement 6 éléments
             model.addRow(new Object[]{
-                ins.getId(),           // Col 1 : ID Insc.
-                ins.getEtudiantId(),   // Col 2 : ID Etu.
-                nomComplet,            // Col 3 : Nom Étudiant (Fusionné !)
-                ins.getNomFormation(), // Col 4 : Formation (C'est ici qu'on remplit "Java", etc.)
-                ins.getDate(),         // Col 5 : Date
-                ins.getMontant()       // Col 6 : Montant
+                ins.getId(),           
+                ins.getEtudiantId(),   
+                nomComplet,           
+                ins.getNomFormation(), 
+                ins.getDate(),         
+                ins.getMontant()       
             });
         }
     }
