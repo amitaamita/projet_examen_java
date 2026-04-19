@@ -29,24 +29,26 @@ public boolean save(Note note) {
     }
 }
     
-    public boolean update(Note n) {
-        String sql = "UPDATE note SET nom = ?, prenom = ?, matiere = ?, valeur_note = ?, classe = ? WHERE id = ?";
+  public boolean update(Note n) {
+    // On ne touche qu'à la valeur_note pour éviter les erreurs de champs NULL
+    String sql = "UPDATE note SET valeur_note = ? WHERE id = ?";
+    
+    try (PreparedStatement ps = connection.prepareStatement(sql)) {
+        System.out.println("SERVEUR - Tentative Update ID: " + n.getIdNote() + " Valeur: " + n.getValeur());
         
-        try (PreparedStatement ps = connection.prepareStatement(sql)) {
-            System.out.println("DEBUG DAO: Modification ID -> " + n.getIdNote());
-            ps.setString(1, n.getNomEtudiant());
-            ps.setString(2, n.getPrenomEtudiant());
-            ps.setString(3, n.getMatiere());
-            ps.setDouble(4, n.getValeur());
-            ps.setString(5, n.getClasse());
-            ps.setInt(6, n.getIdNote());
-            
-            return ps.executeUpdate() > 0;
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return false;
-        }
+        ps.setDouble(1, n.getValeur());
+        ps.setInt(2, n.getIdNote());
+        
+        int rows = ps.executeUpdate();
+        System.out.println("SERVEUR - Lignes modifiées: " + rows);
+        
+        return rows > 0;
+    } catch (SQLException e) {
+        System.err.println("SERVEUR - Erreur SQL: " + e.getMessage());
+        e.printStackTrace();
+        return false;
     }
+}
 
    public boolean delete(int id) {
     String sql = "DELETE FROM note WHERE id = ?"; 

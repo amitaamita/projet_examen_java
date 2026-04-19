@@ -80,7 +80,7 @@ public class ClientHandler implements Runnable {
               case "ADD_NOTE":
                 out.writeObject(noteDao.save((Note) data));
                     break;
-                case "DELETE_NOTE":
+              case "DELETE_NOTE":
                     try {
                         int idToDelete = Integer.parseInt(String.valueOf(data));
                         out.writeObject(noteDao.delete(idToDelete));
@@ -88,12 +88,21 @@ public class ClientHandler implements Runnable {
                         out.writeObject(false);
                     }
                     break;
+
+                
+                case "UPDATE_NOTE":
+                    try {
+                        Note noteToUpdate = (Note) data;
+                        
+                        out.writeObject(noteDao.update(noteToUpdate)); 
+                    } catch (Exception e) {
+                        System.err.println("Erreur lors de l'UPDATE : " + e.getMessage());
+                        out.writeObject(false);
+                    }
+                    break;
+
                 case "GET_ALL_NOTES":
                     out.writeObject(noteDao.getAll());
-                    break;
-                default:
-                    System.out.println("Action inconnue : " + action);
-                    out.writeObject(false); 
                     break;
             }
             
